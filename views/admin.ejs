@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Panel</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #fafafa;
+      padding: 20px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #333;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background-color: #f0f0f0;
+    }
+    form {
+      display: inline;
+    }
+    button {
+      background: crimson;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Queue Admin Panel</h1>
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>Reference ID</th>
+      <th>Phone</th>
+      <th>Action</th>
+    </tr>
+    <% if (queue.length === 0) { %>
+      <tr><td colspan="4">No entries found</td></tr>
+    <% } else { %>
+      <% queue.forEach(row => { %>
+        <tr>
+          <td><%= row.id %></td>
+          <td><%= row.referenceid %></td>
+          <td><%= row.phone %></td>
+          <td>
+            <form action="/delete/<%= row.id %>" method="POST">
+              <button type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    <% } %>
+  </table>
+</body>
+</html>
